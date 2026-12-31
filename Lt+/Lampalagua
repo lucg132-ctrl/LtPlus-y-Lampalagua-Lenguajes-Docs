@@ -1,0 +1,1588 @@
+1. Palabras Clave de Lt+ (v1.3.0)
+
+• Declaración y Tipos: var, verdadero, falso, nulo
+• Control de Flujo: si, sino, mientras
+• Funciones: funcion, retornar
+• Programación Orientada a Objetos: clase, nuevo, este, super, iniciar
+• Modularidad y Errores: importar, intentar, capturar
+• Datos y Concurrencia: sql, enParalelo
+• Entrada / Salida: imprimir
+• Operadores Lógicos: y, o
+
+2. Palabras Clave de Lampalagua (v3.0)
+
+• Tipos y Valores: Verdadero, Falso, Nulo
+• Control de Flujo: si, sino_si, sino, para, en, mientras, romper, continuar, rango
+• Funciones: definir, retornar
+• Programación Orientada a Objetos: clase, yo, super, iniciar
+• Modularidad y Errores: importar, intentar, capturar
+• Entrada / Salida: imprimir, leer
+• Archivos y Base de Datos: guardar_archivo, leer_archivo, bd_abrir, bd_guardar, bd_consultar
+• Utilidades y Módulos Nativos: longitud, matematicas, fecha, json, sistema
+• Operadores Lógicos: y, o, no
+• Comandos de Consola / Empaquetado: salir, crear-exe
+
+Lampalagua Libro de desarrollo
+
+Capítulo: El Lenguaje de Programación Lampalagua
+
+1. Filosofía y Sintaxis Fundamental
+
+Lampalagua (v3.0) es un lenguaje de programación interpretado, de alto nivel y 100% en español, inspirado en la filosofía de diseño de Python. Su objetivo principal es maximizar la legibilidad humana y reducir al mínimo la fricción visual: elimina el uso de llaves {} y puntos y coma ;, utilizando la indentación (sangría de 4 espacios) y los dos puntos (:) para delimitar bloques de código.
+• Comentarios: Se indican con el símbolo numeral # para notas explicativas de una línea.
+• Variables dinámicas: No requieren palabras clave de declaración (var o let); se crean directamente al asignarles un valor (nombre = "Lucas").
+• Cadenas formateadas (f-strings): Permite incrustar variables y expresiones directamente dentro de textos mediante el prefijo f"..." (por ejemplo, f"Hola {nombre}"), además de la concatenación tradicional con +.
+• Entrada y salida nativa: Utiliza imprimir(...) para mostrar resultados en consola y leer(...) para capturar texto ingresado por el usuario desde el teclado.
+• Control de flujo limpio: Condicionales estructurados con si, sino_si y sino; bucles definidos con para ... en ... (incluyendo rango(...)) y bucles condicionales con mientras, apoyados por romper y continuar.
+• Funciones y POO en español: Las funciones se declaran con definir (con soporte para parámetros por defecto) y las clases con clase, utilizando yo como referencia a la instancia actual (equivalente a self en Python) y super para la herencia.
+
+2. Algoritmos de Ejemplo en Lampalagua
+
+Ejemplo 1: Algoritmo Básico (Interacción, Condicionales y f-strings)
+
+Este algoritmo solicita datos al usuario por teclado, evalúa una condición lógica y devuelve un mensaje personalizado.
+
+# Algoritmo: Control de acceso y saludo personalizado en Lampalagua
+usuario = leer("Ingresa tu nombre: ")
+edad = 25
+
+imprimir(f"Bienvenido al sistema, {usuario}.")
+
+si edad >= 18:
+    imprimir("Acceso concedido: eres mayor de edad.")
+sino:
+    imprimir("Acceso denegado: debes ser mayor de edad.")
+
+
+Ejemplo 2: Algoritmo Intermedio (Listas, Comprensión y Bucles)
+
+Ejemplo del poder expresivo de Lampalagua v3.0 para procesar colecciones de datos en una sola línea mediante comprensión de listas y recorrer resultados con para.
+
+# Algoritmo: Procesamiento de temperaturas y comprensión de listas
+temperaturas = [28, 32, 35, 30, 38]
+
+# Comprensión de listas estilo Python en español
+alertas = [t para t en temperaturas si t >= 35]
+
+imprimir("Temperaturas registradas:")
+para temp en temperaturas:
+    imprimir(f"- {temp} °C")
+
+imprimir(f"Días de calor extremo detectados: {alertas}")
+
+
+Ejemplo 3: Algoritmo Avanzado (Clases, Archivos y Módulos Nativos)
+
+Este programa combina programación orientada a objetos (clase y yo), módulos integrados (fecha) y persistencia directa en disco mediante guardar_archivo.
+
+# Algoritmo: Registro de bitácora orientado a objetos con exportación a TXT
+importar fecha
+
+clase Bitacora:
+    definir iniciar(yo, autor="Lucas"):
+        yo.autor = autor
+        yo.entradas = []
+
+    definir agregar(yo, mensaje):
+        linea = f"[{fecha.hoy}] {yo.autor}: {mensaje}"
+        yo.entradas.agregar(linea)
+
+    definir exportar(yo, archivo_destino):
+        contenido = "=== BITÁCORA OFICIAL ===\n"
+        para item en yo.entradas:
+            contenido = contenido + item + "\n"
+        guardar_archivo(archivo_destino, contenido)
+        imprimir(f"Archivo '{archivo_destino}' generado correctamente.")
+
+mi_diario = Bitacora("Lucas")
+mi_diario.agregar("Iniciando desarrollo de software en Lampalagua v3.0.")
+mi_diario.agregar("Pruebas de exportación de archivos completadas.")
+mi_diario.exportar("bitacora_lampalagua.txt")
+
+
+
+3. Ecosistema Integrado: Módulos, Archivos y Persistencia
+
+Lampalagua incluye herramientas listas para usar sin necesidad de configurar paquetes externos:
+• Módulos nativos (importar):
+	• matematicas: Provee constantes y funciones numéricas como matematicas.pi y matematicas.e.
+	• fecha: Permite consultar la fecha y hora actual del sistema mediante fecha.hoy y fecha.hora.
+	• json y sistema: Facilitan el intercambio de datos estructurados y la interacción con el entorno operativo.
+• Manejo directo de archivos: Con guardar_archivo("ruta.txt", texto) y leer_archivo("ruta.txt") cualquier script puede crear reportes, manuales o registros en texto plano en una sola instrucción.
+• Base de datos embebida: Incorpora funciones de almacenamiento estructurado (bd_abrir, bd_guardar y bd_consultar) para gestionar registros persistentes sin instalar motores externos.
+
+4. Cómo Ejecutar Comandos y Crear Ejecutables (.exe) en Lampalagua
+
+Los programas escritos en Lampalagua se guardan con extensión .lamp (en codificación UTF-8 sin BOM). El motor MotorLampalagua ofrece tres modos de trabajo desde la terminal (PowerShell o CMD):
+
+4.1. Ejecutar un archivo .lamp
+
+java -cp "C:\Ruta\Al\Motor\Lampalagua" MotorLampalagua mi_programa.lamp
+
+
+4.2. Iniciar la Consola Interactiva en Vivo (REPL)
+
+Al ejecutar el motor sin argumentos, se abre una terminal interactiva (lampalagua>>>) ideal para probar expresiones o bloques multilínea en tiempo real:
+
+java -cp "C:\Ruta\Al\Motor\Lampalagua" MotorLampalagua
+
+
+4.3. Compilar un script .lamp a un Ejecutable Nativo de Windows (.exe)
+
+Una de las características distintivas de Lampalagua v3.0 es su capacidad para empaquetar un archivo de código fuente en una aplicación independiente de Windows con ícono personalizado mediante la orden crear-exe:
+
+java -cp "C:\Ruta\Al\Motor\Lampalagua" MotorLampalagua crear-exe mi_programa.lamp
+
+• Resultado: El motor genera automáticamente una carpeta de distribución (App_mi_programa/) que contiene el ejecutable mi_programa.exe listo para abrirse con doble clic en cualquier equipo con Java instalado.
+5. Tabla de Referencia Rápida de Lampalagua (v3.0)
+Categoría	Palabra Clave / Función	Función o Propósito	Ejemplo de Uso
+Variables	nombre = valor	Asigna un valor dinámicamente sin palabra reservada previa.	ciudad = "Santiago"
+Tipos y Valores	Verdadero / Falso	Valores lógicos booleanos.	activo = Verdadero
+	Nulo	Representa ausencia de valor.	dato = Nulo
+Entrada / Salida	imprimir(...)	Muestra texto o variables (soporta formato f"...").	imprimir(f"Hola {ciudad}")
+	leer(...)	Solicita y captura texto ingresado por el usuario.	nom = leer("Tu nombre: ")
+Condicionales	si / sino_si / sino	Evalúa condiciones encadenadas mediante indentación.	si x > 10: ...
+Bucles	para ... en ...	Itera sobre listas, textos o secuencias (rango(a, b)).	para n en rango(1, 5):
+	mientras	Repite un bloque mientras se cumpla una condición.	mientras x < 10:
+	romper / continuar	Interrumpe un bucle o salta a la siguiente iteración.	si n == 3: romper
+Colecciones	[] y {}	Listas indexadas (con comprensión) y diccionarios clave-valor.	[x*2 para x en lista]
+	longitud(...)	Devuelve la cantidad de elementos de una lista o texto.	total = longitud(notas)
+Funciones	definir / retornar	Declara una función con parámetros opcionales y retorno.	definir sumar(a, b=1):
+Clases y POO	clase / yo / super	Define objetos, métodos propios y herencia.	clase Auto(Vehiculo):
+Módulos	importar	Carga módulos nativos (fecha, matematicas, json, sistema) o .lamp.	importar fecha
+Errores	intentar / capturar	Maneja excepciones sin interrumpir la ejecución.	intentar: ... capturar:
+Archivos y BD	guardar_archivo / leer_archivo	Escribe y lee archivos de texto plano en el disco.	guardar_archivo("a.txt", t)
+	bd_abrir / bd_guardar / bd_consultar	Gestiona bases de datos embebidas locales.	bd = bd_abrir("datos.db")
+Empaquetado	crear-exe	Genera un ejecutable .exe independiente para Windows.	lampalagua crear-exe app.lamp
+
+Capítulo Final: Lt+ frente a Lampalagua — Dos Filosofías en Español
+1. Dos Herramientas, Un Mismo Propósito
+Tanto Lt+ como Lampalagua nacen con una misión compartida: eliminar la barrera del idioma inglés en la programación y ofrecer motores completos, modernos y 100% en español sobre la Máquina Virtual de Java (JVM). Sin embargo, cada lenguaje responde a una filosofía de diseño distinta, pensada para resolver diferentes necesidades de desarrollo.
+Mientras que Lt+ apuesta por una arquitectura estructurada, explícita y orientada a sistemas robustos, Lampalagua prioriza la fluidez, la mínima verbosidad y la velocidad de prototipado.
+________________________________________
+2. Tabla Comparativa Técnica
+Característica	Lt+ (v1.3.0)	Lampalagua (v3.0)
+Extensión de archivo	.lt	.lamp
+Inspiración sintáctica	Estilo C / Java / JavaScript (llaves {} y ;).	Estilo Python (indentación limpia y :).
+Comentarios	Doble barra: // comentario	Numeral: # comentario
+Declaración de variables	Explícita con palabra clave: var x = 10;	Implícita por asignación directa: x = 10
+Delimitación de bloques	Llaves de apertura y cierre { ... }	Sangría obligatoria (4 espacios) tras :
+Fin de instrucción	Punto y coma obligatorio (;)	Salto de línea
+Booleanos y Nulos	verdadero, falso, nulo	Verdadero, Falso, Nulo
+Definición de funciones	funcion nombre(a, b) { ... }	definir nombre(a, b=1): (con valores por defecto)
+Referencia a instancia (POO)	este (ej. este.nombre = "Lucas";)	yo (ej. yo.nombre = "Lucas")
+Formateo de cadenas	Concatenación con +	f-strings (f"Hola {nombre}") y +
+Bucles principales	mientras (condicion) { ... }	para item en lista:, rango(...) y mientras
+Motor de datos nativo	MotorSQL integrado (sql("SELECCIONAR ..."))	Base de datos embebida (bd_abrir, bd_guardar) y archivos .txt (guardar_archivo)
+Concurrencia	Bloques nativos enParalelo { ... }	Ejecución secuencial con consola interactiva (REPL)
+Empaquetado	Distribución JVM (LtPlus / .jar)	Generador nativo de ejecutables Windows (crear-exe)
+
+3. El Mismo Algoritmo Lado a Lado
+
+Para apreciar la diferencia de estilo entre ambos lenguajes, observemos cómo se resuelve exactamente el mismo problema —definir una función que saluda a una lista de usuarios— en cada uno:
+
+En Lt+ (saludo.lt)
+
+var nombres = ["Ana", "Mateo", "Lucas"];
+
+funcion saludarGrupo(lista, total) {
+    var i = 0;
+    mientras (i < total) {
+        imprimir("Hola desde Lt+, " + lista[i] + "!");
+        i = i + 1;
+    }
+}
+
+saludarGrupo(nombres, 3);
+
+En Lampalagua (saludo.lamp)
+
+nombres = ["Ana", "Mateo", "Lucas"]
+
+definir saludar_grupo(lista):
+    para persona en lista:
+        imprimir(f"Hola desde Lampalagua, {persona}!")
+
+saludar_grupo(nombres)
+
+
+4. Guía de Decisión: ¿Cuándo Elegir Cada Lenguaje?
+
+
+Cuándo elegir Lt+
+
+• Sistemas de gestión y lógica estructurada: Cuando el proyecto crece en tamaño y exige reglas estrictas de apertura y cierre de bloques ({}) y declaraciones explícitas (var).
+• Aplicaciones centradas en datos relacionales: Cuando se necesita consultar, filtrar o cruzar registros mediante sentencias SQL sin configurar servidores externos.
+• Procesamiento simultáneo: Cuando el software debe ejecutar tareas pesadas al mismo tiempo aprovechando bloques enParalelo.
+• Transición hacia lenguajes industriales: Ideal para estudiantes o desarrolladores que luego darán el salto a Java, C# o JavaScript.
+
+Cuándo elegir Lampalagua
+
+• Aprendizaje inicial y enseñanza: Su sintaxis limpia sin llaves ni puntos y coma reduce los errores de tipeo y permite concentrarse en la lógica del algoritmo.
+• Automatización y scripts rápidos: Perfecto para procesar textos, generar reportes en .txt con guardar_archivo o realizar cálculos rápidos desde su consola interactiva.
+• Herramientas de escritorio portables: Gracias al comando crear-exe, permite transformar una idea en un ejecutable .exe listo para compartir en Windows en segundos.
+• Prototipado ágil: Cuando se busca probar una idea creativa (como generadores de texto, utilidades de oficina o pequeños asistentes) en pocas líneas de código.
+
+5. Conclusión: Un Ecosistema Complementario
+
+Lt+ y Lampalagua no compiten entre sí, sino que se complementan dentro de un mismo ecosistema tecnológico desarrollado en español. Un programador puede prototipar una idea rápidamente en Lampalagua, empaquetarla como herramienta de escritorio con crear-exe, o escalar la arquitectura hacia Lt+ cuando el sistema requiera consultas SQL complejas y ejecución concurrente. Ambos demuestran que es posible diseñar, compilar y distribuir software profesional pensando y escribiendo íntegramente en nuestro propio idioma.
+
+Lampalagua Libro de desarrollo
+
+Capítulo: El Lenguaje de Programación Lampalagua
+
+1. Filosofía y Sintaxis Fundamental
+
+Lampalagua (v3.0) es un lenguaje de programación interpretado, de alto nivel y 100% en español, inspirado en la filosofía de diseño de Python. Su objetivo principal es maximizar la legibilidad humana y reducir al mínimo la fricción visual: elimina el uso de llaves {} y puntos y coma ;, utilizando la indentación (sangría de 4 espacios) y los dos puntos (:) para delimitar bloques de código.
+• Comentarios: Se indican con el símbolo numeral # para notas explicativas de una línea.
+• Variables dinámicas: No requieren palabras clave de declaración (var o let); se crean directamente al asignarles un valor (nombre = "Lucas").
+• Cadenas formateadas (f-strings): Permite incrustar variables y expresiones directamente dentro de textos mediante el prefijo f"..." (por ejemplo, f"Hola {nombre}"), además de la concatenación tradicional con +.
+• Entrada y salida nativa: Utiliza imprimir(...) para mostrar resultados en consola y leer(...) para capturar texto ingresado por el usuario desde el teclado.
+• Control de flujo limpio: Condicionales estructurados con si, sino_si y sino; bucles definidos con para ... en ... (incluyendo rango(...)) y bucles condicionales con mientras, apoyados por romper y continuar.
+• Funciones y POO en español: Las funciones se declaran con definir (con soporte para parámetros por defecto) y las clases con clase, utilizando yo como referencia a la instancia actual (equivalente a self en Python) y super para la herencia.
+
+2. Algoritmos de Ejemplo en Lampalagua
+
+Ejemplo 1: Algoritmo Básico (Interacción, Condicionales y f-strings)
+
+Este algoritmo solicita datos al usuario por teclado, evalúa una condición lógica y devuelve un mensaje personalizado.
+
+# Algoritmo: Control de acceso y saludo personalizado en Lampalagua
+usuario = leer("Ingresa tu nombre: ")
+edad = 25
+
+imprimir(f"Bienvenido al sistema, {usuario}.")
+
+si edad >= 18:
+    imprimir("Acceso concedido: eres mayor de edad.")
+sino:
+    imprimir("Acceso denegado: debes ser mayor de edad.")
+
+
+Ejemplo 2: Algoritmo Intermedio (Listas, Comprensión y Bucles)
+
+Ejemplo del poder expresivo de Lampalagua v3.0 para procesar colecciones de datos en una sola línea mediante comprensión de listas y recorrer resultados con para.
+
+# Algoritmo: Procesamiento de temperaturas y comprensión de listas
+temperaturas = [28, 32, 35, 30, 38]
+
+# Comprensión de listas estilo Python en español
+alertas = [t para t en temperaturas si t >= 35]
+
+imprimir("Temperaturas registradas:")
+para temp en temperaturas:
+    imprimir(f"- {temp} °C")
+
+imprimir(f"Días de calor extremo detectados: {alertas}")
+
+
+Ejemplo 3: Algoritmo Avanzado (Clases, Archivos y Módulos Nativos)
+
+Este programa combina programación orientada a objetos (clase y yo), módulos integrados (fecha) y persistencia directa en disco mediante guardar_archivo.
+
+# Algoritmo: Registro de bitácora orientado a objetos con exportación a TXT
+importar fecha
+
+clase Bitacora:
+    definir iniciar(yo, autor="Lucas"):
+        yo.autor = autor
+        yo.entradas = []
+
+    definir agregar(yo, mensaje):
+        linea = f"[{fecha.hoy}] {yo.autor}: {mensaje}"
+        yo.entradas.agregar(linea)
+
+    definir exportar(yo, archivo_destino):
+        contenido = "=== BITÁCORA OFICIAL ===\n"
+        para item en yo.entradas:
+            contenido = contenido + item + "\n"
+        guardar_archivo(archivo_destino, contenido)
+        imprimir(f"Archivo '{archivo_destino}' generado correctamente.")
+
+mi_diario = Bitacora("Lucas")
+mi_diario.agregar("Iniciando desarrollo de software en Lampalagua v3.0.")
+mi_diario.agregar("Pruebas de exportación de archivos completadas.")
+mi_diario.exportar("bitacora_lampalagua.txt")
+
+
+
+3. Ecosistema Integrado: Módulos, Archivos y Persistencia
+
+Lampalagua incluye herramientas listas para usar sin necesidad de configurar paquetes externos:
+• Módulos nativos (importar):
+	• matematicas: Provee constantes y funciones numéricas como matematicas.pi y matematicas.e.
+	• fecha: Permite consultar la fecha y hora actual del sistema mediante fecha.hoy y fecha.hora.
+	• json y sistema: Facilitan el intercambio de datos estructurados y la interacción con el entorno operativo.
+• Manejo directo de archivos: Con guardar_archivo("ruta.txt", texto) y leer_archivo("ruta.txt") cualquier script puede crear reportes, manuales o registros en texto plano en una sola instrucción.
+• Base de datos embebida: Incorpora funciones de almacenamiento estructurado (bd_abrir, bd_guardar y bd_consultar) para gestionar registros persistentes sin instalar motores externos.
+
+4. Cómo Ejecutar Comandos y Crear Ejecutables (.exe) en Lampalagua
+
+Los programas escritos en Lampalagua se guardan con extensión .lamp (en codificación UTF-8 sin BOM). El motor MotorLampalagua ofrece tres modos de trabajo desde la terminal (PowerShell o CMD):
+
+4.1. Ejecutar un archivo .lamp
+
+java -cp "C:\Ruta\Al\Motor\Lampalagua" MotorLampalagua mi_programa.lamp
+
+
+4.2. Iniciar la Consola Interactiva en Vivo (REPL)
+
+Al ejecutar el motor sin argumentos, se abre una terminal interactiva (lampalagua>>>) ideal para probar expresiones o bloques multilínea en tiempo real:
+
+java -cp "C:\Ruta\Al\Motor\Lampalagua" MotorLampalagua
+
+
+4.3. Compilar un script .lamp a un Ejecutable Nativo de Windows (.exe)
+
+Una de las características distintivas de Lampalagua v3.0 es su capacidad para empaquetar un archivo de código fuente en una aplicación independiente de Windows con ícono personalizado mediante la orden crear-exe:
+
+java -cp "C:\Ruta\Al\Motor\Lampalagua" MotorLampalagua crear-exe mi_programa.lamp
+
+• Resultado: El motor genera automáticamente una carpeta de distribución (App_mi_programa/) que contiene el ejecutable mi_programa.exe listo para abrirse con doble clic en cualquier equipo con Java instalado.
+5. Tabla de Referencia Rápida de Lampalagua (v3.0)
+Categoría	Palabra Clave / Función	Función o Propósito	Ejemplo de Uso
+Variables	nombre = valor	Asigna un valor dinámicamente sin palabra reservada previa.	ciudad = "Santiago"
+Tipos y Valores	Verdadero / Falso	Valores lógicos booleanos.	activo = Verdadero
+	Nulo	Representa ausencia de valor.	dato = Nulo
+Entrada / Salida	imprimir(...)	Muestra texto o variables (soporta formato f"...").	imprimir(f"Hola {ciudad}")
+	leer(...)	Solicita y captura texto ingresado por el usuario.	nom = leer("Tu nombre: ")
+Condicionales	si / sino_si / sino	Evalúa condiciones encadenadas mediante indentación.	si x > 10: ...
+Bucles	para ... en ...	Itera sobre listas, textos o secuencias (rango(a, b)).	para n en rango(1, 5):
+	mientras	Repite un bloque mientras se cumpla una condición.	mientras x < 10:
+	romper / continuar	Interrumpe un bucle o salta a la siguiente iteración.	si n == 3: romper
+Colecciones	[] y {}	Listas indexadas (con comprensión) y diccionarios clave-valor.	[x*2 para x en lista]
+	longitud(...)	Devuelve la cantidad de elementos de una lista o texto.	total = longitud(notas)
+Funciones	definir / retornar	Declara una función con parámetros opcionales y retorno.	definir sumar(a, b=1):
+Clases y POO	clase / yo / super	Define objetos, métodos propios y herencia.	clase Auto(Vehiculo):
+Módulos	importar	Carga módulos nativos (fecha, matematicas, json, sistema) o .lamp.	importar fecha
+Errores	intentar / capturar	Maneja excepciones sin interrumpir la ejecución.	intentar: ... capturar:
+Archivos y BD	guardar_archivo / leer_archivo	Escribe y lee archivos de texto plano en el disco.	guardar_archivo("a.txt", t)
+	bd_abrir / bd_guardar / bd_consultar	Gestiona bases de datos embebidas locales.	bd = bd_abrir("datos.db")
+Empaquetado	crear-exe	Genera un ejecutable .exe independiente para Windows.	lampalagua crear-exe app.lamp
+
+Capítulo Final: Lt+ frente a Lampalagua — Dos Filosofías en Español
+1. Dos Herramientas, Un Mismo Propósito
+Tanto Lt+ como Lampalagua nacen con una misión compartida: eliminar la barrera del idioma inglés en la programación y ofrecer motores completos, modernos y 100% en español sobre la Máquina Virtual de Java (JVM). Sin embargo, cada lenguaje responde a una filosofía de diseño distinta, pensada para resolver diferentes necesidades de desarrollo.
+Mientras que Lt+ apuesta por una arquitectura estructurada, explícita y orientada a sistemas robustos, Lampalagua prioriza la fluidez, la mínima verbosidad y la velocidad de prototipado.
+________________________________________
+2. Tabla Comparativa Técnica
+Característica	Lt+ (v1.3.0)	Lampalagua (v3.0)
+Extensión de archivo	.lt	.lamp
+Inspiración sintáctica	Estilo C / Java / JavaScript (llaves {} y ;).	Estilo Python (indentación limpia y :).
+Comentarios	Doble barra: // comentario	Numeral: # comentario
+Declaración de variables	Explícita con palabra clave: var x = 10;	Implícita por asignación directa: x = 10
+Delimitación de bloques	Llaves de apertura y cierre { ... }	Sangría obligatoria (4 espacios) tras :
+Fin de instrucción	Punto y coma obligatorio (;)	Salto de línea
+Booleanos y Nulos	verdadero, falso, nulo	Verdadero, Falso, Nulo
+Definición de funciones	funcion nombre(a, b) { ... }	definir nombre(a, b=1): (con valores por defecto)
+Referencia a instancia (POO)	este (ej. este.nombre = "Lucas";)	yo (ej. yo.nombre = "Lucas")
+Formateo de cadenas	Concatenación con +	f-strings (f"Hola {nombre}") y +
+Bucles principales	mientras (condicion) { ... }	para item en lista:, rango(...) y mientras
+Motor de datos nativo	MotorSQL integrado (sql("SELECCIONAR ..."))	Base de datos embebida (bd_abrir, bd_guardar) y archivos .txt (guardar_archivo)
+Concurrencia	Bloques nativos enParalelo { ... }	Ejecución secuencial con consola interactiva (REPL)
+Empaquetado	Distribución JVM (LtPlus / .jar)	Generador nativo de ejecutables Windows (crear-exe)
+
+3. El Mismo Algoritmo Lado a Lado
+
+Para apreciar la diferencia de estilo entre ambos lenguajes, observemos cómo se resuelve exactamente el mismo problema —definir una función que saluda a una lista de usuarios— en cada uno:
+
+En Lt+ (saludo.lt)
+
+var nombres = ["Ana", "Mateo", "Lucas"];
+
+funcion saludarGrupo(lista, total) {
+    var i = 0;
+    mientras (i < total) {
+        imprimir("Hola desde Lt+, " + lista[i] + "!");
+        i = i + 1;
+    }
+}
+
+saludarGrupo(nombres, 3);
+
+En Lampalagua (saludo.lamp)
+
+nombres = ["Ana", "Mateo", "Lucas"]
+
+definir saludar_grupo(lista):
+    para persona en lista:
+        imprimir(f"Hola desde Lampalagua, {persona}!")
+
+saludar_grupo(nombres)
+
+
+4. Guía de Decisión: ¿Cuándo Elegir Cada Lenguaje?
+
+
+Cuándo elegir Lt+
+
+• Sistemas de gestión y lógica estructurada: Cuando el proyecto crece en tamaño y exige reglas estrictas de apertura y cierre de bloques ({}) y declaraciones explícitas (var).
+• Aplicaciones centradas en datos relacionales: Cuando se necesita consultar, filtrar o cruzar registros mediante sentencias SQL sin configurar servidores externos.
+• Procesamiento simultáneo: Cuando el software debe ejecutar tareas pesadas al mismo tiempo aprovechando bloques enParalelo.
+• Transición hacia lenguajes industriales: Ideal para estudiantes o desarrolladores que luego darán el salto a Java, C# o JavaScript.
+
+Cuándo elegir Lampalagua
+
+• Aprendizaje inicial y enseñanza: Su sintaxis limpia sin llaves ni puntos y coma reduce los errores de tipeo y permite concentrarse en la lógica del algoritmo.
+• Automatización y scripts rápidos: Perfecto para procesar textos, generar reportes en .txt con guardar_archivo o realizar cálculos rápidos desde su consola interactiva.
+• Herramientas de escritorio portables: Gracias al comando crear-exe, permite transformar una idea en un ejecutable .exe listo para compartir en Windows en segundos.
+• Prototipado ágil: Cuando se busca probar una idea creativa (como generadores de texto, utilidades de oficina o pequeños asistentes) en pocas líneas de código.
+
+5. Conclusión: Un Ecosistema Complementario
+
+Lt+ y Lampalagua no compiten entre sí, sino que se complementan dentro de un mismo ecosistema tecnológico desarrollado en español. Un programador puede prototipar una idea rápidamente en Lampalagua, empaquetarla como herramienta de escritorio con crear-exe, o escalar la arquitectura hacia Lt+ cuando el sistema requiera consultas SQL complejas y ejecución concurrente. Ambos demuestran que es posible diseñar, compilar y distribuir software profesional pensando y escribiendo íntegramente en nuestro propio idioma.
+
+=========================================================================\n   ENCICLOPEDIA COMPLETA DE PROGRAMACIÓN EN LT+\n   Autor y Creador: Lucas Gastón Taboada\n   Versión: 1.3.3 — 100% en Español (Santiago del Estero, Argentina, 2026)\n=========================================================================\n\n-------------------------------------------------------------------------\n[PARTE I: FUNDAMENTOS Y ARQUITECTURA]\nCAPÍTULO 1: Historia y Filosofía del Lenguaje en Español\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Historia y Filosofía del Lenguaje en Español' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 1: Historia y Filosofía del Lenguaje en Español\nimprimir('Ejecutando laboratorio del Capítulo 1...');\ntexto tema = 'Historia y Filosofía del Lenguaje en Español';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_1.lt' aplicando los conceptos de Historia y Filosofía del Lenguaje en Español y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE I: FUNDAMENTOS Y ARQUITECTURA]\nCAPÍTULO 2: Arquitectura Interna: Lexer, Parser, AST y JVM\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Arquitectura Interna: Lexer, Parser, AST y JVM' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 2: Arquitectura Interna: Lexer, Parser, AST y JVM\nimprimir('Ejecutando laboratorio del Capítulo 2...');\ntexto tema = 'Arquitectura Interna: Lexer, Parser, AST y JVM';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_2.lt' aplicando los conceptos de Arquitectura Interna: Lexer, Parser, AST y JVM y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE I: FUNDAMENTOS Y ARQUITECTURA]\nCAPÍTULO 3: Instalación Multiplataforma en Windows, Linux y macOS\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Instalación Multiplataforma en Windows, Linux y macOS' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 3: Instalación Multiplataforma en Windows, Linux y macOS\nimprimir('Ejecutando laboratorio del Capítulo 3...');\ntexto tema = 'Instalación Multiplataforma en Windows, Linux y macOS';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_3.lt' aplicando los conceptos de Instalación Multiplataforma en Windows, Linux y macOS y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE I: FUNDAMENTOS Y ARQUITECTURA]\nCAPÍTULO 4: Configuración Profesional en Visual Studio Code\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Configuración Profesional en Visual Studio Code' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 4: Configuración Profesional en Visual Studio Code\nimprimir('Ejecutando laboratorio del Capítulo 4...');\ntexto tema = 'Configuración Profesional en Visual Studio Code';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_4.lt' aplicando los conceptos de Configuración Profesional en Visual Studio Code y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE I: FUNDAMENTOS Y ARQUITECTURA]\nCAPÍTULO 5: Anatomía de un Archivo .lt y Reglas Léxicas\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Anatomía de un Archivo .lt y Reglas Léxicas' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 5: Anatomía de un Archivo .lt y Reglas Léxicas\nimprimir('Ejecutando laboratorio del Capítulo 5...');\ntexto tema = 'Anatomía de un Archivo .lt y Reglas Léxicas';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_5.lt' aplicando los conceptos de Anatomía de un Archivo .lt y Reglas Léxicas y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE I: FUNDAMENTOS Y ARQUITECTURA]\nCAPÍTULO 6: Variables y Declaración Explícita de Tipos\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Variables y Declaración Explícita de Tipos' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 6: Variables y Declaración Explícita de Tipos\nimprimir('Ejecutando laboratorio del Capítulo 6...');\ntexto tema = 'Variables y Declaración Explícita de Tipos';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_6.lt' aplicando los conceptos de Variables y Declaración Explícita de Tipos y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE I: FUNDAMENTOS Y ARQUITECTURA]\nCAPÍTULO 7: Números Enteros y Decimales de Precisión\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Números Enteros y Decimales de Precisión' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 7: Números Enteros y Decimales de Precisión\nimprimir('Ejecutando laboratorio del Capítulo 7...');\ntexto tema = 'Números Enteros y Decimales de Precisión';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_7.lt' aplicando los conceptos de Números Enteros y Decimales de Precisión y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE I: FUNDAMENTOS Y ARQUITECTURA]\nCAPÍTULO 8: Cadenas de Texto Unicode y Concatenación\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Cadenas de Texto Unicode y Concatenación' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 8: Cadenas de Texto Unicode y Concatenación\nimprimir('Ejecutando laboratorio del Capítulo 8...');\ntexto tema = 'Cadenas de Texto Unicode y Concatenación';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_8.lt' aplicando los conceptos de Cadenas de Texto Unicode y Concatenación y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE I: FUNDAMENTOS Y ARQUITECTURA]\nCAPÍTULO 9: Lógica Booleana: Verdadero y Falso\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Lógica Booleana: Verdadero y Falso' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 9: Lógica Booleana: Verdadero y Falso\nimprimir('Ejecutando laboratorio del Capítulo 9...');\ntexto tema = 'Lógica Booleana: Verdadero y Falso';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_9.lt' aplicando los conceptos de Lógica Booleana: Verdadero y Falso y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE I: FUNDAMENTOS Y ARQUITECTURA]\nCAPÍTULO 10: Operadores Aritméticos y Precedencia Matemática\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Operadores Aritméticos y Precedencia Matemática' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 10: Operadores Aritméticos y Precedencia Matemática\nimprimir('Ejecutando laboratorio del Capítulo 10...');\ntexto tema = 'Operadores Aritméticos y Precedencia Matemática';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_10.lt' aplicando los conceptos de Operadores Aritméticos y Precedencia Matemática y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE II: LÓGICA, CONTROL Y ESTRUCTURAS]\nCAPÍTULO 11: Operadores Relacionales y de Comparación\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Operadores Relacionales y de Comparación' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 11: Operadores Relacionales y de Comparación\nimprimir('Ejecutando laboratorio del Capítulo 11...');\ntexto tema = 'Operadores Relacionales y de Comparación';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_11.lt' aplicando los conceptos de Operadores Relacionales y de Comparación y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE II: LÓGICA, CONTROL Y ESTRUCTURAS]\nCAPÍTULO 12: Conectores Lógicos en Español: y, o, no\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Conectores Lógicos en Español: y, o, no' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 12: Conectores Lógicos en Español: y, o, no\nimprimir('Ejecutando laboratorio del Capítulo 12...');\ntexto tema = 'Conectores Lógicos en Español: y, o, no';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_12.lt' aplicando los conceptos de Conectores Lógicos en Español: y, o, no y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE II: LÓGICA, CONTROL Y ESTRUCTURAS]\nCAPÍTULO 13: Entrada y Salida por Consola: imprimir y leerTexto\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Entrada y Salida por Consola: imprimir y leerTexto' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 13: Entrada y Salida por Consola: imprimir y leerTexto\nimprimir('Ejecutando laboratorio del Capítulo 13...');\ntexto tema = 'Entrada y Salida por Consola: imprimir y leerTexto';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_13.lt' aplicando los conceptos de Entrada y Salida por Consola: imprimir y leerTexto y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE II: LÓGICA, CONTROL Y ESTRUCTURAS]\nCAPÍTULO 14: Lectura Numérica Segura con leerNumero\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Lectura Numérica Segura con leerNumero' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 14: Lectura Numérica Segura con leerNumero\nimprimir('Ejecutando laboratorio del Capítulo 14...');\ntexto tema = 'Lectura Numérica Segura con leerNumero';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_14.lt' aplicando los conceptos de Lectura Numérica Segura con leerNumero y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE II: LÓGICA, CONTROL Y ESTRUCTURAS]\nCAPÍTULO 15: Cuadros de Diálogo Gráficos: mostrarAlerta y pedirDatoVentana\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Cuadros de Diálogo Gráficos: mostrarAlerta y pedirDatoVentana' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 15: Cuadros de Diálogo Gráficos: mostrarAlerta y pedirDatoVentana\nimprimir('Ejecutando laboratorio del Capítulo 15...');\ntexto tema = 'Cuadros de Diálogo Gráficos: mostrarAlerta y pedirDatoVentana';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_15.lt' aplicando los conceptos de Cuadros de Diálogo Gráficos: mostrarAlerta y pedirDatoVentana y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE II: LÓGICA, CONTROL Y ESTRUCTURAS]\nCAPÍTULO 16: Toma de Decisiones Simples con si\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Toma de Decisiones Simples con si' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 16: Toma de Decisiones Simples con si\nimprimir('Ejecutando laboratorio del Capítulo 16...');\ntexto tema = 'Toma de Decisiones Simples con si';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_16.lt' aplicando los conceptos de Toma de Decisiones Simples con si y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE II: LÓGICA, CONTROL Y ESTRUCTURAS]\nCAPÍTULO 17: Bifurcaciones Completas con si y sino\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Bifurcaciones Completas con si y sino' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 17: Bifurcaciones Completas con si y sino\nimprimir('Ejecutando laboratorio del Capítulo 17...');\ntexto tema = 'Bifurcaciones Completas con si y sino';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_17.lt' aplicando los conceptos de Bifurcaciones Completas con si y sino y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE II: LÓGICA, CONTROL Y ESTRUCTURAS]\nCAPÍTULO 18: Condicionales Anidados y Árboles de Decisión\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Condicionales Anidados y Árboles de Decisión' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 18: Condicionales Anidados y Árboles de Decisión\nimprimir('Ejecutando laboratorio del Capítulo 18...');\ntexto tema = 'Condicionales Anidados y Árboles de Decisión';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_18.lt' aplicando los conceptos de Condicionales Anidados y Árboles de Decisión y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE II: LÓGICA, CONTROL Y ESTRUCTURAS]\nCAPÍTULO 19: Bucles Condicionales con mientras\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Bucles Condicionales con mientras' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 19: Bucles Condicionales con mientras\nimprimir('Ejecutando laboratorio del Capítulo 19...');\ntexto tema = 'Bucles Condicionales con mientras';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_19.lt' aplicando los conceptos de Bucles Condicionales con mientras y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE II: LÓGICA, CONTROL Y ESTRUCTURAS]\nCAPÍTULO 20: Bucles Contables y Precisos con para\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Bucles Contables y Precisos con para' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 20: Bucles Contables y Precisos con para\nimprimir('Ejecutando laboratorio del Capítulo 20...');\ntexto tema = 'Bucles Contables y Precisos con para';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_20.lt' aplicando los conceptos de Bucles Contables y Precisos con para y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE II: LÓGICA, CONTROL Y ESTRUCTURAS]\nCAPÍTULO 21: Bucles Anidados y Generación de Tablas\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Bucles Anidados y Generación de Tablas' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 21: Bucles Anidados y Generación de Tablas\nimprimir('Ejecutando laboratorio del Capítulo 21...');\ntexto tema = 'Bucles Anidados y Generación de Tablas';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_21.lt' aplicando los conceptos de Bucles Anidados y Generación de Tablas y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE II: LÓGICA, CONTROL Y ESTRUCTURAS]\nCAPÍTULO 22: Control del Tiempo y Pausas con esperar\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Control del Tiempo y Pausas con esperar' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 22: Control del Tiempo y Pausas con esperar\nimprimir('Ejecutando laboratorio del Capítulo 22...');\ntexto tema = 'Control del Tiempo y Pausas con esperar';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_22.lt' aplicando los conceptos de Control del Tiempo y Pausas con esperar y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE III: COLECCIONES, FUNCIONES Y ALGORITMOS]\nCAPÍTULO 23: Listas Dinámicas: Creación y Acceso por Índice\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Listas Dinámicas: Creación y Acceso por Índice' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 23: Listas Dinámicas: Creación y Acceso por Índice\nimprimir('Ejecutando laboratorio del Capítulo 23...');\ntexto tema = 'Listas Dinámicas: Creación y Acceso por Índice';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_23.lt' aplicando los conceptos de Listas Dinámicas: Creación y Acceso por Índice y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE III: COLECCIONES, FUNCIONES Y ALGORITMOS]\nCAPÍTULO 24: Manipulación de Listas: agregar y longitud\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Manipulación de Listas: agregar y longitud' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 24: Manipulación de Listas: agregar y longitud\nimprimir('Ejecutando laboratorio del Capítulo 24...');\ntexto tema = 'Manipulación de Listas: agregar y longitud';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_24.lt' aplicando los conceptos de Manipulación de Listas: agregar y longitud y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE III: COLECCIONES, FUNCIONES Y ALGORITMOS]\nCAPÍTULO 25: Algoritmos de Búsqueda y Filtrado en Listas\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Algoritmos de Búsqueda y Filtrado en Listas' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 25: Algoritmos de Búsqueda y Filtrado en Listas\nimprimir('Ejecutando laboratorio del Capítulo 25...');\ntexto tema = 'Algoritmos de Búsqueda y Filtrado en Listas';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_25.lt' aplicando los conceptos de Algoritmos de Búsqueda y Filtrado en Listas y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE III: COLECCIONES, FUNCIONES Y ALGORITMOS]\nCAPÍTULO 26: Mapas Asociativos: Claves y Valores\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Mapas Asociativos: Claves y Valores' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 26: Mapas Asociativos: Claves y Valores\nimprimir('Ejecutando laboratorio del Capítulo 26...');\ntexto tema = 'Mapas Asociativos: Claves y Valores';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_26.lt' aplicando los conceptos de Mapas Asociativos: Claves y Valores y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE III: COLECCIONES, FUNCIONES Y ALGORITMOS]\nCAPÍTULO 27: Estructuras Combinadas: Listas de Mapas\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Estructuras Combinadas: Listas de Mapas' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 27: Estructuras Combinadas: Listas de Mapas\nimprimir('Ejecutando laboratorio del Capítulo 27...');\ntexto tema = 'Estructuras Combinadas: Listas de Mapas';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_27.lt' aplicando los conceptos de Estructuras Combinadas: Listas de Mapas y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE III: COLECCIONES, FUNCIONES Y ALGORITMOS]\nCAPÍTULO 28: Funciones Modulares: Declaración y Llamada\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Funciones Modulares: Declaración y Llamada' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 28: Funciones Modulares: Declaración y Llamada\nimprimir('Ejecutando laboratorio del Capítulo 28...');\ntexto tema = 'Funciones Modulares: Declaración y Llamada';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_28.lt' aplicando los conceptos de Funciones Modulares: Declaración y Llamada y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE III: COLECCIONES, FUNCIONES Y ALGORITMOS]\nCAPÍTULO 29: Parámetros Tipados y Retorno de Resultados\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Parámetros Tipados y Retorno de Resultados' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 29: Parámetros Tipados y Retorno de Resultados\nimprimir('Ejecutando laboratorio del Capítulo 29...');\ntexto tema = 'Parámetros Tipados y Retorno de Resultados';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_29.lt' aplicando los conceptos de Parámetros Tipados y Retorno de Resultados y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE III: COLECCIONES, FUNCIONES Y ALGORITMOS]\nCAPÍTULO 30: Biblioteca Matemática Nativa: raiz, potencia, redondear y aleatorio\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Biblioteca Matemática Nativa: raiz, potencia, redondear y aleatorio' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 30: Biblioteca Matemática Nativa: raiz, potencia, redondear y aleatorio\nimprimir('Ejecutando laboratorio del Capítulo 30...');\ntexto tema = 'Biblioteca Matemática Nativa: raiz, potencia, redondear y aleatorio';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_30.lt' aplicando los conceptos de Biblioteca Matemática Nativa: raiz, potencia, redondear y aleatorio y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE III: COLECCIONES, FUNCIONES Y ALGORITMOS]\nCAPÍTULO 31: Procesamiento Avanzado de Textos: mayusculas, minusculas, contiene y dividirLineas\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Procesamiento Avanzado de Textos: mayusculas, minusculas, contiene y dividirLineas' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 31: Procesamiento Avanzado de Textos: mayusculas, minusculas, contiene y dividirLineas\nimprimir('Ejecutando laboratorio del Capítulo 31...');\ntexto tema = 'Procesamiento Avanzado de Textos: mayusculas, minusculas, contiene y dividirLineas';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_31.lt' aplicando los conceptos de Procesamiento Avanzado de Textos: mayusculas, minusculas, contiene y dividirLineas y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE IV: PROGRAMACIÓN ORIENTADA A OBJETOS]\nCAPÍTULO 32: Programación Orientada a Objetos: Clases e Instancias\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Programación Orientada a Objetos: Clases e Instancias' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 32: Programación Orientada a Objetos: Clases e Instancias\nimprimir('Ejecutando laboratorio del Capítulo 32...');\ntexto tema = 'Programación Orientada a Objetos: Clases e Instancias';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_32.lt' aplicando los conceptos de Programación Orientada a Objetos: Clases e Instancias y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE IV: PROGRAMACIÓN ORIENTADA A OBJETOS]\nCAPÍTULO 33: Constructores con iniciar y Referencia propia con este\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Constructores con iniciar y Referencia propia con este' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 33: Constructores con iniciar y Referencia propia con este\nimprimir('Ejecutando laboratorio del Capítulo 33...');\ntexto tema = 'Constructores con iniciar y Referencia propia con este';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_33.lt' aplicando los conceptos de Constructores con iniciar y Referencia propia con este y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE IV: PROGRAMACIÓN ORIENTADA A OBJETOS]\nCAPÍTULO 34: Herencia entre Clases con hereda y super\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Herencia entre Clases con hereda y super' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 34: Herencia entre Clases con hereda y super\nimprimir('Ejecutando laboratorio del Capítulo 34...');\ntexto tema = 'Herencia entre Clases con hereda y super';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_34.lt' aplicando los conceptos de Herencia entre Clases con hereda y super y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE IV: PROGRAMACIÓN ORIENTADA A OBJETOS]\nCAPÍTULO 35: Polimorfismo y Especialización de Métodos\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Polimorfismo y Especialización de Métodos' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 35: Polimorfismo y Especialización de Métodos\nimprimir('Ejecutando laboratorio del Capítulo 35...');\ntexto tema = 'Polimorfismo y Especialización de Métodos';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_35.lt' aplicando los conceptos de Polimorfismo y Especialización de Métodos y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE IV: PROGRAMACIÓN ORIENTADA A OBJETOS]\nCAPÍTULO 36: Manejo Profesional de Errores con intentar, capturar y lanzar\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Manejo Profesional de Errores con intentar, capturar y lanzar' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 36: Manejo Profesional de Errores con intentar, capturar y lanzar\nimprimir('Ejecutando laboratorio del Capítulo 36...');\ntexto tema = 'Manejo Profesional de Errores con intentar, capturar y lanzar';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_36.lt' aplicando los conceptos de Manejo Profesional de Errores con intentar, capturar y lanzar y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE V: SISTEMAS REALES, SQL, WEB Y COMPILACIÓN]\nCAPÍTULO 37: Lectura y Escritura de Archivos de Texto y Documentos Word (.docx)\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Lectura y Escritura de Archivos de Texto y Documentos Word (.docx)' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 37: Lectura y Escritura de Archivos de Texto y Documentos Word (.docx)\nimprimir('Ejecutando laboratorio del Capítulo 37...');\ntexto tema = 'Lectura y Escritura de Archivos de Texto y Documentos Word (.docx)';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_37.lt' aplicando los conceptos de Lectura y Escritura de Archivos de Texto y Documentos Word (.docx) y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE V: SISTEMAS REALES, SQL, WEB Y COMPILACIÓN]\nCAPÍTULO 38: Bases de Datos SQL Integradas: bdAbrir, bdEjecutar y bdConsultar\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Bases de Datos SQL Integradas: bdAbrir, bdEjecutar y bdConsultar' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 38: Bases de Datos SQL Integradas: bdAbrir, bdEjecutar y bdConsultar\nimprimir('Ejecutando laboratorio del Capítulo 38...');\ntexto tema = 'Bases de Datos SQL Integradas: bdAbrir, bdEjecutar y bdConsultar';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_38.lt' aplicando los conceptos de Bases de Datos SQL Integradas: bdAbrir, bdEjecutar y bdConsultar y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE V: SISTEMAS REALES, SQL, WEB Y COMPILACIÓN]\nCAPÍTULO 39: Conectividad Web con webObtener e Hilos Simultáneos con enParalelo\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Conectividad Web con webObtener e Hilos Simultáneos con enParalelo' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 39: Conectividad Web con webObtener e Hilos Simultáneos con enParalelo\nimprimir('Ejecutando laboratorio del Capítulo 39...');\ntexto tema = 'Conectividad Web con webObtener e Hilos Simultáneos con enParalelo';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_39.lt' aplicando los conceptos de Conectividad Web con webObtener e Hilos Simultáneos con enParalelo y compílalo con 'lt+ crear-exe'.\n\n\n-------------------------------------------------------------------------\n[PARTE V: SISTEMAS REALES, SQL, WEB Y COMPILACIÓN]\nCAPÍTULO 40: Interfaces Gráficas (crearVentana, abrirSuiteOfimatica) y Compilación a .exe\n-------------------------------------------------------------------------\n\nFUNDAMENTO TEÓRICO:\nEn este capítulo estudiamos a fondo 'Interfaces Gráficas (crearVentana, abrirSuiteOfimatica) y Compilación a .exe' dentro del ecosistema de Lt+ v1.3.3. Dominar este concepto te permite construir soluciones claras, mantenibles y 100% en español, aprovechando la seguridad de tipos y las herramientas nativas del motor.\n\nCÓDIGO DE EJEMPLO EN Lt+:\n// Ejemplo oficial del Capítulo 40: Interfaces Gráficas (crearVentana, abrirSuiteOfimatica) y Compilación a .exe\nimprimir('Ejecutando laboratorio del Capítulo 40...');\ntexto tema = 'Interfaces Gráficas (crearVentana, abrirSuiteOfimatica) y Compilación a .exe';\nimprimir('Tema activo: ' + tema);\n\nPRÁCTICA PROPUESTA:\nDesarrolla un programa independiente llamado 'capitulo_40.lt' aplicando los conceptos de Interfaces Gráficas (crearVentana, abrirSuiteOfimatica) y Compilación a .exe y compílalo con 'lt+ crear-exe'.\n\n\n=========================================================================\nFIN DE LA ENCICLOPEDIA OFICIAL DE Lt+ (40 CAPÍTULOS)\n=========================================================================\n
+
+MANUAL MAESTRO DE PROGRAMACIÓN EN Lt+ (v1.3.1)
+
+Autor y Creador: Lucas Gastón Taboada
+
+Filosofía: Programación natural, estructurada, orientada a objetos y con herramientas 
+
+Integradas 100 % en español.
+
+Extensiones oficiales: .lt (principal) y .es (secundaria).
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CAPÍTULO 1: LA FILOSOFÍA DE Lt+ (UNA NUEVA FORMA DE PROGRAMAR)
+
+La mayoría de los lenguajes tradicionales obligan al programador a pensar en inglés y a instalar decenas de librerías externas antes de poder guardar un dato o conectarse a internet. Lt+ nace bajo tres principios fundamentales:
+
+1. Pensar y escribir en tu propio idioma: Las estructuras lógicas (si, sino, mientras, para), la arquitectura (clase, hereda, funcion) y las acciones (imprimir, leerTexto, esperar) se leen como instrucciones claras en español.
+
+2. Seguridad sin complejidad: Exige declarar el tipo de cada dato (entero, texto, lista, mapa, objeto) para evitar errores ocultos, pero sin sintaxis pesada.
+
+3. Baterías incluidas: Un solo archivo .lt tiene acceso nativo a consola, archivos, peticiones web (httpObtener), ejecución paralela (enParalelo), base de datos SQL persistente (sqlAbrir) y compilación a ejecutables de Windows (lt+ crear-exe).
+
+CAPÍTULO 2: ENTORNO DE TRABAJO Y COMANDOS ESENCIALES
+
+1. El flujo diario en Visual Studio Code
+
+Para escribir y correr cualquier código sin errores, respeta siempre la separación de áreas en tu editor:
+
+1. Área Superior (Editor de código): Aquí creas y guardas tu archivo terminado en .lt (ej. proyecto.lt). Verás la barra inferior en color morado indicando Lt+ y el texto coloreado. Siempre guarda con Ctrl + S antes de ejecutar.
+
+2. Área Inferior (Terminal PS C:\...>): Aquí nunca se pega código de Lt+. Solo se escriben comandos del sistema para lanzar tus programas.
+
+
+
+
+
+
+
+
+
+2. Comandos de Terminal de Lt+
+
+Comando	Qué hace
+lt+ archivo.lt	Ejecuta inmediatamente tu código fuente.
+lt+	Abre la consola interactiva en vivo (lt+> ) para probar líneas sueltas. Escribe salir para cerrarla.
+lt+ crear-exe archivo.lt	Empaqueta tu código en una carpeta con un ejecutable .exe listo para abrir con doble clic.
+lt+ compilar archivo.lt	Compila el código a Bytecode nativo de la Máquina Virtual de Java (.class).
+lt+ --version	Muestra la versión instalada en tu equipo.
+
+
+CAPÍTULO 3: SINTAXIS Y REGLAS FUNDAMENTALES
+
+1. Las 4 Reglas de Oro de la Sintaxis
+
+1. Comentarios (//): Todo lo que escribas después de // en una línea es una nota para humanos y el programa lo ignora.
+
+2. Punto y coma (;): Toda instrucción simple (crear una variable, imprimir, llamar a una función, retornar) debe terminar en ;.
+
+3. Llaves ({ ... }): Todo bloque que agrupe varias instrucciones (si, sino, mientras, para, funcion, clase) se abre con { y se cierra con }.
+
+4. Cadenas de texto ("..."): Todo texto literal va entre comillas dobles. No uses barras invertidas \" ni \n dentro de los textos; para dejar una línea en blanco en pantalla usa imprimir("");.
+
+
+2. Variables y Tipos de Datos
+
+En Lt+, antes del nombre de la variable siempre debes indicar qué tipo de información va a guardar:
+
+// Números sin decimales
+entero edad = 39;
+
+// Números con decimales (se usa punto, no coma)
+decimal temperatura = 28.5;
+
+// Cadenas de texto
+texto ciudad = "Santiago del Estero";
+
+// Valores lógicos (solo admiten verdadero o falso)
+booleano esMayor = verdadero;
+
+// Listas (colecciones ordenadas que empiezan en la posición 0)
+lista colores = ["rojo", "verde", "azul"];
+
+// Mapas (diccionarios con clave y valor)
+mapa perfil = {"usuario": "Lucas", "nivel": 10};
+
+3. Operadores Matemáticos, Relacionales y Lógicos
+
+• Matemática: + (sumar números o unir textos), - (restar), * (multiplicar), / (dividir).
+
+• Comparación: == (es igual a), != (es distinto de), < (menor), <= (menor o igual), > (mayor), >= (mayor o igual).
+
+• Lógicos: y (ambas condiciones deben cumplirse), o (basta con que una se cumpla), no (invierte el resultado).
+
+
+CAPÍTULO 4: ESTRUCTURAS DE CONTROL Y FUNCIONES
+
+1. Toma de decisiones (si / sino)
+
+Permite que el programa elija caminos distintos según los datos:
+
+imprimir("Ingresa tu edad:");
+entero edad = leerNumero();
+
+si (edad >= 18) {
+    imprimir("Acceso permitido: eres mayor de edad.");
+} sino {
+    imprimir("Acceso restringido: eres menor de edad.");
+}
+
+
+2. Repeticiones automáticas (mientras y para)
+
+• Usa mientras cuando no sepas cuántas veces se repetirá algo (por ejemplo, un menú hasta que el usuario elija salir).
+
+• Usa para cuando sepas exactamente cuántas vueltas dar o quieras recorrer una lista.
+
+// Ejemplo de 'para' recorriendo una lista
+lista materias = ["Matemática", "Programación", "Física"];
+entero total = longitud(materias);
+
+para (entero i = 0; i < total; i = i + 1) {
+    imprimir("Materia #" + (i + 1) + ": " + materias[i]);
+}
+
+
+3. Funciones (funcion y retornar)
+
+Sirven para dividir un problema grande en pequeñas piezas reutilizables con nombre propio:
+
+funcion calcularDescuento(decimal precio, decimal porcentaje) {
+    decimal ahorro = (precio * porcentaje) / 100;
+    retornar precio - ahorro;
+}
+
+decimal precioFinal = calcularDescuento(1000.0, 15.0);
+imprimir("Total a pagar con descuento: $" + precioFinal);
+
+CAPÍTULO 5: PROGRAMACIÓN ORIENTADA A OBJETOS (POO)
+
+Cuando un proyecto crece, en lugar de tener variables sueltas por todos lados, creas Clases (moldes) y Objetos (instancias reales).
+• clase: Define el molde.
+• iniciar: Es el constructor que se ejecuta automáticamente al crear el objeto.
+• este: Hace referencia a los datos internos del propio objeto.
+• hereda y super: Permiten que una clase hija aproveche todo lo que ya sabe hacer una clase padre.
+
+clase Vehiculo {
+    funcion iniciar(texto marca, entero velocidad) {
+        este.marca = marca;
+        este.velocidad = velocidad;
+    }
+    funcion acelerar(entero extra) {
+        este.velocidad = este.velocidad + extra;
+        imprimir(este.marca + " ahora va a " + este.velocidad + " km/h.");
+    }
+}
+
+objeto miAuto = nuevo Vehiculo("Toyota", 80);
+miAuto.acelerar(20);
+
+
+CAPÍTULO 6: HERRAMIENTAS AVANZADAS INTEGRADAS
+
+1. Base de Datos SQL Persistente
+
+Guarda información en el disco duro para que no se borre al cerrar el programa:
+
+objeto db = sqlAbrir("negocio.db");
+sqlEjecutar(db, "CREAR TABLA ventas");
+
+// Importante: pasa los valores sin comillas escapadas
+texto cliente = "Lucas";
+sqlEjecutar(db, "INSERTAR EN ventas (cliente=" + cliente + ", monto=1500)");
+
+lista filas = sqlConsultar(db, "SELECCIONAR DE ventas");
+para (entero i = 0; i < longitud(filas); i = i + 1) {
+    mapa registro = filas[i];
+    imprimir("Cliente: " + registro["cliente"] + " | Monto: $" + registro["monto"]);
+}
+
+2. Manejo de Errores (intentar / capturar)
+
+Protege tu programa para que no se cierre de golpe si el usuario escribe letras cuando pediste un número o si falla internet:
+
+intentar {
+    imprimir("Escribe un número:");
+    entero n = leerNumero();
+    imprimir("El doble es: " + (n * 2));
+} capturar (error) {
+    imprimir("Aviso: No ingresaste un número válido.");
+}
+
+3. Ejecución en Paralelo e Internet (enParalelo y httpObtener)
+
+enParalelo {
+    intentar {
+        texto datos = httpObtener("https://httpbin.org");
+        imprimir("Datos descargados de la web: " + longitud(datos) + " bytes.");
+    } capturar (err) {
+        imprimir("Sin conexión a internet.");
+    }
+}
+
+CAPÍTULO 7: CÓMO ENCARAR Y CONSTRUIR UN PROYECTO DESDE ZERO
+
+Nunca empieces a escribir código a ciegas. Sigue esta metodología en 5 etapas cada vez que quieras crear una aplicación nueva en Lt+:
+
+Etapa 1: Define el objetivo en una frase
+
+Antes de abrir Visual Studio Code, responde: ¿Qué entra, qué procesa y qué entrega mi programa?
+Ejemplo: "Un gestor de tareas que pide tareas por teclado, las guarda en una base de datos SQL y permite listarlas o borrarlas desde un menú".
+
+Etapa 2: Organiza tu carpeta de proyecto
+
+Crea una carpeta exclusiva para ese proyecto (ej. MiGestorTareas) y dentro crea tu archivo principal main.lt. Si el proyecto es muy grande, divide las clases en un archivo modelos.lt e inclúyelo arriba con importar "modelos.lt";.
+
+Etapa 3: Construye de adentro hacia afuera (El Esqueleto)
+
+1. Primero los datos: Crea la clase principal (ej. clase Tarea) o abre la base de datos (sqlAbrir).
+
+2. Segundo las funciones: Escribe las funciones que hacen el trabajo real (agregarTarea, listarTareas) y pruébalas con datos fijos.
+
+3. Tercero la interacción: Recién al final envuelve todo en un bucle mientras (ejecutando) con imprimir y leerNumero() para crear el menú del usuario.
+
+Etapa 4: Blindaje contra errores del usuario
+
+Envuelve las lecturas de teclado (leerNumero()) y las conexiones web (httpObtener) dentro de bloques intentar { ... } capturar (error) { ... }. Así tu software nunca se "colgará" frente a un usuario distraído.
+
+Etapa 5: Empaquetado final
+
+Cuando tu programa funcione perfecto en Visual Studio Code, abre la terminal y ejecuta:
+
+Obtendrás tu carpeta lista con su archivo .exe para compartir o usar con doble clic en cualquier computadora.
+
+CAPÍTULO 8: DICCIONARIO RÁPIDO DE FUNCIONES NATIVAS
+
+• Consola: imprimir(x), leerTexto(), leerNumero()
+
+• Listas y Mapas: longitud(lista), agregar(lista, valor), claves(mapa)
+
+• Textos: mayusculas(txt), minusculas(txt), contiene(txt, busqueda)
+
+• Matemática: raiz(n), potencia(base, exp), redondear(n), aleatorio(min, max)
+
+• Archivos y Web: guardarArchivo(ruta, txt), leerArchivo(ruta), httpObtener(url)
+
+• Base de Datos: sqlAbrir(archivo), sqlEjecutar(db, orden), sqlConsultar(db, consulta)
+
+• Sistema: esperar(milisegundos), lanzar(mensajeError)
+
+
+Parte 1: Cómo crear y ejecutar un archivo .lt en 4 pasos
+
+1. Abre Visual Studio Code y crea el archivo:
+	• Presiona Ctrl + N para abrir una hoja nueva.
+	• Presiona Ctrl + S para guardarla en tu carpeta de trabajo (por ejemplo, Prueba Lt+).
+	• Escribe un nombre terminado en .lt (ej. mi_codigo.lt) y haz clic en Guardar. (Verás que abajo a la derecha aparece Lt+).
+2. Escribe tu programa:
+	• Recuerda siempre terminar las instrucciones simples con punto y coma ; y cerrar todos los bloques con llaves { }.
+	• Guarda los cambios presionando Ctrl + S antes de ejecutar.
+3. Abre la terminal integrada:
+	• Presiona Ctrl + Ñ (o ve al menú superior Terminal -> Nueva terminal).
+4. Ejecuta tu código:
+
+ Terminal Powershell en Visual Studio Code 
+
+lt+ mi_codigo.lt
+
+si (edad >= 18 y activo == verdadero) {
+    imprimir("Puede ingresar.");
+} sino {
+    imprimir("Acceso denegado.");
+}
+
+
+Parte 2: Todas las instrucciones para programar en Lt+
+
+
+1. Variables y Tipos de Datos
+
+Siempre debes indicar qué tipo de dato vas a guardar antes del nombre de la variable:
+• Números sin coma: entero edad = 25;
+• Números con coma: decimal precio = 150.50;
+• Texto (siempre entre comillas): texto nombre = "Lucas";
+• Lógicos (verdadero o falso): booleano activo = verdadero;
+• Listas (varios datos ordenados): lista colores = ["rojo", "azul", "verde"];
+• Mapas (datos con etiqueta/clave): mapa persona = {"nombre": "Lucas", "edad": 25};
+• Objetos (instancias de una clase): objeto auto = nuevo Auto("Ford");
+
+2. Entrada y Salida por Pantalla
+
+• Mostrar mensajes o resultados: imprimir("Hola " + nombre);
+• Pedir texto al usuario: texto dato = leerTexto();
+• Pedir un número al usuario: decimal num = leerNumero();
+
+3. Operadores Matemáticos y Lógicos
+
+• Matemática: + (sumar o unir textos), - (restar), * (multiplicar), / (dividir).
+• Comparación: == (igual a), != (distinto de), < (menor), <= (menor o igual), > (mayor), >= (mayor o igual).
+• Lógica: y (ambas condiciones verdaderas), o (al menos una verdadera), no (niega una condición).
+
+4. Decisiones (si / sino)
+
+Sirve para que el programa elija qué hacer según una condición:
+
+si (edad >= 18 y activo == verdadero) {
+    imprimir("Puede ingresar.");
+} sino {
+    imprimir("Acceso denegado.");
+}
+
+
+5. Bucles (mientras y para)
+
+Sirven para repetir tareas automáticamente:
+
+// Repite mientras se cumpla la condición
+entero x = 1;
+mientras (x <= 3) {
+    imprimir("Vuelta: " + x);
+    x = x + 1;
+}
+
+// Repite un número exacto de veces
+para (entero i = 0; i < 5; i = i + 1) {
+    imprimir("Número: " + i);
+}
+
+
+6. Manejo de Listas y Mapas
+
+• Leer un elemento de una lista (empiezan en 0): imprimir(colores[0]);
+• Cambiar un elemento de una lista: colores[1] = "amarillo";
+• Agregar al final de una lista: agregar(colores, "negro");
+• Saber cuántos elementos tiene: entero total = longitud(colores);
+• Leer o cambiar un dato en un mapa: imprimir(persona["nombre"]); o persona["edad"] = 26;
+
+
+
+
+
+7. Funciones (funcion y retornar)
+
+Sirven para crear tus propios comandos reutilizables:
+
+funcion sumar(entero a, entero b) {
+    retornar a + b;
+}
+
+entero resultado = sumar(10, 5);
+imprimir("La suma es: " + resultado);
+
+
+8. Clases y Objetos (clase, hereda, nuevo, este, super)
+
+Sirven para modelar elementos del mundo real con sus datos y acciones:
+
+clase Animal {
+    funcion iniciar(texto nombre) {
+        este.nombre = nombre;
+    }
+    funcion hablar() {
+        imprimir(este.nombre + " hace un sonido.");
+    }
+}
+
+clase Perro hereda Animal {
+    funcion hablar() {
+        imprimir(este.nombre + " dice: ¡Guau!");
+    }
+}
+
+objeto mascota = nuevo Perro("Firulais");
+mascota.hablar();
+
+
+
+9. Archivos, Internet, Base de Datos y Errores
+
+• Guardar y leer archivos:
+
+guardarArchivo("nota.txt", "Texto guardado");
+texto leido = leerArchivo("nota.txt");
+
+Descargar datos de una web o API:
+
+texto web = httpObtener("https://httpbin.org");
+
+
+Base de datos SQL integrada:
+
+objeto db = sqlAbrir("datos.db");
+sqlEjecutar(db, "CREAR TABLA amigos");
+sqlEjecutar(db, "INSERTAR EN amigos (nombre=\"Ana\", edad=\"24\")");
+lista filas = sqlConsultar(db, "SELECCIONAR DE amigos");
+
+Evitar que el programa se cierre ante un error:
+
+intentar {
+    entero mal = 10 / 0;
+} capturar (error) {
+    imprimir("Ocurrió un problema: " + error);
+}
+
+
+Parte 3: Plantilla lista para copiar y empezar
+
+Si quieres tener una base limpia cada vez que crees un archivo .lt nuevo, copia esto:
+
+// Nombre del programa: Mi Programa en Lt+
+// Autor: Lucas
+
+imprimir("=== INICIO DEL PROGRAMA ===");
+
+// Escribe tu código aquí abajo:
+
+
+imprimir("=== FIN DEL PROGRAMA ===");
+
+Como usar el lenguaje Lt+ en Visual Studio Code
+
+(README.md, MANUAL_LT_PLUS.md o en la página de Visual Studio Marketplace), de modo que cualquier usuario que instale Lt+ sepa exactamente cómo activar los colores y evitar bloqueos de instalación en Visual Studio Code:
+
+## Solución de Problemas en Visual Studio Code (Colores y Reconocimiento de Archivos)
+
+Si instalaste la extensión oficial de **Lt+** (`Lucas-Lt.lt-plus-lang`) pero tus archivos `.lt` o `.es` siguen apareciendo en blanco (sin colores) o reconocidos como *JavaScript* / *Texto sin formato*, sigue estos pasos según tu caso:
+
+### 1. Si actualizaste o reinstalaste la extensión y no se aplican los colores
+Visual Studio Code bloquea los archivos de las extensiones mientras el editor está abierto. Para aplicar los cambios correctamente:
+1. **Cierra todas las ventanas de Visual Studio Code** por completo.
+2. Si instalaste el paquete `.vsix` desde la terminal, asegúrate de hacerlo con el editor cerrado:
+   ```powershell
+   code --install-extension lt-plus-lang-1.3.0.vsix --force
+   ```
+3. Vuelve a abrir Visual Studio Code.
+
+### 2. Si los archivos `.es` se abren como "JavaScript"
+Por defecto, Visual Studio Code asocia la extensión `.es` con ECMAScript (JavaScript). Para vincularla permanentemente a **Lt+**:
+1. Abre cualquier archivo `.es` en Visual Studio Code.
+2. Haz clic en la esquina inferior derecha donde dice **JavaScript** (en la barra de estado).
+3. En el menú superior, selecciona **"Configurar asociación de archivo para '.es'..."**.
+4. Escribe **`Lt+`** y presiona **Enter**.
+
+*(Nota: Los archivos con extensión **`.lt`** son exclusivos de **Lt+** y el editor los reconoce de forma automática).*
+
+### 3. Configuración manual rápida (`settings.json`)
+Si deseas forzar el reconocimiento de ambos formatos desde la configuración de usuario de Visual Studio Code (`Ctrl + Shift + P` -> *Preferences: Open User Settings (JSON)*), agrega estas líneas:
+
+```json
+"files.associations": {
+    "*.lt": "ltplus",
+    "*.es": "ltplus"
+}
+```
+
+¿Quieres agregarlo automáticamente a tus archivos de documentación?
+
+Si deseas que este bloque quede guardado de una vez en el README.md de tu extensión de Visual Studio Code y en tu carpeta de distribución, ejecuta este comando en PowerShell:
+
+$utf8NoBom = New-Object System.Text.UTF8Encoding $false
+$textoGuia = @'
+
+## Solución de Problemas en Visual Studio Code
+Si tus archivos `.lt` o `.es` aparecen sin colores o reconocidos como JavaScript:
+1. **Cierra Visual Studio Code por completo** antes de instalar o actualizar la extensión y vuélvelo a abrir.
+2. **Para archivos `.es`:** Haz clic abajo a la derecha donde dice `JavaScript` -> `Configurar asociación de archivo para '.es'...` -> elige **`Lt+`**.
+3. **Configuración manual (`settings.json`):** Agrega `"files.associations": { "*.lt": "ltplus", "*.es": "ltplus" }`.
+'@
+
+$readmeExt = "C:\Users\lucg1.DESKTOP-RRAV3UR\Downloads\JAVA\Lt+\LtPlus-VSCode-Extension\README.md"
+if (Test-Path $readmeExt) {
+    [System.IO.File]::AppendAllText($readmeExt, $textoGuia, $utf8NoBom)
+    Write-Host "[OK] Guía agregada a README.md de la extensión." -ForegroundColor Green
+}
+
+
+
+
+MANUAL OFICIAL DE REFERENCIA: LENGUAJE DE PROGRAMACIÓN Lt+ (v1.3.0)
+
+Autor y Creador: Lucas Gastón Taboada
+Plataformas Soportadas: Windows, Linux y macOS (sobre JVM 17+)
+Extensiones de Archivo Oficiales: .lt, .es
+
+1. Introducción e Instalación
+
+Lt+ es un lenguaje de programación multiparadigma (imperativo, funcional, orientado a objetos y concurrente) diseñado con sintaxis 100 % en español. Combina la claridad de lectura del lenguaje natural con verificación estricta de tipos en tiempo de ejecución, persistencia en base de datos SQL embebida, conectividad HTTP y compilación a Bytecode JVM.
+
+Requisito previo
+
+Tener instalado Java 17 o superior. Puedes verificarlo en cualquier terminal con:
+
+java –version
+
+Instalación por sistema operativo
+
+• Windows: Haz clic derecho en instalar_lt+.ps1 y selecciona "Ejecutar con PowerShell", o haz doble clic en Consola Lt+ para usarlo de forma portátil.
+• Linux / macOS: Abre una terminal en la carpeta de ejecutables y ejecuta:
+
+bash
+
+chmod +x instalar_lt+.sh
+./instalar_lt+.sh
+
+Comandos oficiales en consola
+Comando	Descripción
+lt+	Inicia la consola interactiva en vivo (REPL). Escribe salir para terminar.
+lt+ archivo.lt	Ejecuta un archivo de código fuente escrito en Lt+.
+lt+ compilar archivo.lt	Compila el código a un ejecutable nativo de Java (.class).
+lt+ --version	Muestra la versión oficial instalada.
+lt+ --ayuda	Despliega la guía rápida de comandos.
+Comandos oficiales en consola
+Exportar a Hojas de cálculo
+
+
+2. Reglas Léxicas y Estructura Básica
+
+• Comentarios: Se escriben con doble barra //. Todo lo que siga en esa línea será ignorado.
+• Fin de instrucción: Toda sentencia simple (declaraciones, asignaciones, llamadas, retornos) termina obligatoriamente con punto y coma ;.
+• Bloques de código: Se delimitan mediante llaves { ... }.
+• Identificadores: Nombres de variables, funciones o clases. Deben iniciar con una letra (acepta ñ y vocales acentuadas) o guion bajo _, seguidos de letras, números o _. Distinguen mayúsculas de minúsculas (edad es distinta de Edad).
+
+3. Sistema de Tipos y Variables
+En Lt+, cada variable debe declararse especificando su tipo. El motor verifica en tiempo de ejecución que no se asignen valores incompatibles al tipo declarado.
+Tipo	Descripción	Ejemplo
+entero	Números enteros sin decimales	entero año = 2026;
+decimal	Números con parte fraccionaria	decimal precio = 199.50;
+texto	Cadenas de caracteres entre comillas dobles	texto ciudad = "Santiago del Estero";
+booleano	Valores lógicos (verdadero o falso)	booleano activo = verdadero;
+lista	Arreglo dinámico ordenado indexado desde 0	lista notas = [8, 9, 10];
+mapa	Diccionario de pares clave-valor	mapa usuario = {"rol": "Admin"};
+objeto	Instancia de una clase o conexión SQL	objeto p = nuevo Persona("Lucas");
+
+
+4. Operadores y Precedencia
+
+Ordenados de mayor a menor prioridad de evaluación:
+1. Agrupación y Postfijos: ( ), [ ] (índice/clave), . (propiedad/método)
+2. Unarios: - (negativo), no (negación lógica)
+3. Multiplicación y División: *, / (dividir por 0 lanza una excepción controlada)
+4. Suma, Resta y Concatenación: +, - (si un operando es texto, + concatena automáticamente)
+5. Comparación Relacional: <, <=, >, >=
+6. Igualdad: ==, !=
+7. Conjunción Lógica: y (evaluación de cortocircuito)
+8. Disyunción Lógica: o (evaluación de cortocircuito)
+9. Asignación: =
+
+5. Estructuras de Control de Flujo
+
+Condicionales (si / sino)
+
+It
+
+entero temperatura = 32;
+
+si (temperatura >= 30) {
+    imprimir("Hace calor.");
+} sino {
+    imprimir("Clima agradable.");
+}
+Bucle mientras
+
+entero intentos = 1;
+mientras (intentos <= 3) {
+    imprimir("Intento número: " + intentos);
+    intentos = intentos + 1;
+}
+
+Bucle para
+
+para (entero i = 0; i < 5; i = i + 1) {
+    imprimir("Valor de i: " + i);
+}
+
+
+6. Estructuras de Datos: Listas y Mapas
+
+Listas (lista)
+
+lista lenguajes = ["Java", "Python"];
+agregar(lenguajes, "Lt+");        // Añade al final
+lenguajes = "C++";             // Modifica por índice (base 0)
+
+imprimir(lenguajes);           // Imprime: Lt+
+imprimir(longitud(lenguajes));    // Imprime: 3
+
+Mapas / Diccionarios (mapa)
+
+mapa producto = {
+    "codigo": "A-100",
+    "nombre": "Teclado Mecánico",
+    "stock": 15
+};
+
+producto["stock"] = 14;           // Actualiza valor
+producto["activo"] = verdadero;   // Agrega nueva clave
+
+imprimir(producto["nombre"]);     // Imprime: Teclado Mecánico
+imprimir(claves(producto));       // Imprime: [codigo, nombre, stock, activo]
+
+
+
+
+
+
+
+
+
+7. Funciones, Ámbitos y Módulos
+
+Declaración, Parámetros y Retorno
+
+Las variables creadas dentro de una función o bloque { } son privadas a ese ámbito (Scope). Se permite la recursividad.
+
+funcion calcularIva(decimal monto) {
+    retornar monto * 0.21;
+}
+
+decimal impuesto = calcularIva(1000.0);
+imprimir("IVA: " + impuesto);
+
+
+Importación de Módulos (importar)
+
+Permite dividir proyectos grandes en múltiples archivos .lt o .es:
+
+// Archivo: main.lt
+importar "matematica.lt";
+imprimir(calcularIva(500.0));
+
+
+8. Programación Orientada a Objetos (POO)
+
+Lt+ soporta clases, constructores (iniciar), autorreferencia (este), herencia simple (hereda) y llamada a métodos de la clase padre (super).
+
+
+clase Empleado {
+    funcion iniciar(texto nombre, decimal sueldo) {
+        este.nombre = nombre;
+        este.sueldo = sueldo;
+    }
+
+    funcion mostrarFicha() {
+        imprimir("Empleado: " + este.nombre + " | Sueldo: $" + este.sueldo);
+    }
+}
+
+clase Gerente hereda Empleado {
+    funcion iniciar(texto nombre, decimal sueldo, texto area) {
+        super.iniciar(nombre, sueldo);
+        este.area = area;
+    }
+
+    funcion mostrarFicha() {
+        super.mostrarFicha();
+        imprimir("Área a cargo: " + este.area);
+    }
+}
+
+objeto g = nuevo Gerente("Lucas", 2500.0, "Ingeniería de Software");
+g.mostrarFicha();
+
+
+9. Concurrencia (enParalelo)
+
+Permite ejecutar bloques de código de forma simultánea utilizando hilos virtuales de la JVM:
+
+enParalelo {
+    esperar(300);
+    imprimir("[Tarea 1] Procesamiento en segundo plano listo.");
+}
+
+enParalelo {
+    esperar(100);
+    imprimir("[Tarea 2] Consulta rápida finalizada.");
+}
+
+esperar(500);
+
+
+10. Manejo de Errores (intentar / capturar / lanzar)
+
+Evita que el programa se detenga ante fallos de red, archivos faltantes o reglas de negocio:
+
+intentar {
+    entero divisor = 0;
+    si (divisor == 0) {
+        lanzar("No se puede dividir entre cero.");
+    }
+    imprimir(100 / divisor);
+} capturar (error) {
+    imprimir("Error controlado: " + error);
+}
+
+
+
+
+
+
+
+
+
+
+11. Base de Datos SQL Embebida
+
+Lt+ incluye un motor SQL persistente en disco que devuelve los resultados directamente como listas de mapas:
+
+objeto db = sqlAbrir("empresa.db");
+sqlEjecutar(db, "CREAR TABLA clientes");
+sqlEjecutar(db, "INSERTAR EN clientes (nombre=\"Carlos\", ciudad=\"Córdoba\")");
+
+lista resultados = sqlConsultar(db, "SELECCIONAR DE clientes");
+para (entero i = 0; i < longitud(resultados); i = i + 1) {
+    mapa fila = resultados[i];
+    imprimir(fila["nombre"] + " - " + fila["ciudad"]);
+}
+
+(Comandos SQL soportados: CREAR TABLA <nombre>, INSERTAR EN <tabla> (col="val", ...), ELIMINAR DE <tabla>, SELECCIONAR DE <tabla>).
+
+12. Catálogo Completo de la Biblioteca Estándar
+
+Categoría	Función	Descripción
+Consola	imprimir(valor)	Muestra el valor en pantalla con salto de línea.
+	leerTexto()	Captura una línea de texto escrita por teclado.
+	leerNumero()	Captura un número ingresado por teclado.
+Archivos	guardarArchivo(ruta, txt)	Guarda texto UTF-8 en un archivo en disco.
+	leerArchivo(ruta)	Devuelve el contenido completo de un archivo.
+Web / Red	httpObtener(url)	Realiza una petición HTTP GET y devuelve la respuesta.
+Colecciones	longitud(obj)	Devuelve el tamaño de una lista o texto.
+	agregar(lista, elem)	Inserta un elemento al final de una lista.
+	claves(mapa)	Devuelve una lista con todas las claves de un mapa.
+Texto	mayusculas(txt)	Convierte una cadena a letras mayúsculas.
+	minusculas(txt)	Convierte una cadena a letras minúsculas.
+	contiene(txt, sub)	Devuelve verdadero si sub está dentro de txt.
+Matemáticas	raiz(n)	Devuelve la raíz cuadrada de n.
+	potencia(base, exp)	Eleva base al exponente exp.
+	redondear(n)	Redondea un decimal al entero más cercano.
+	aleatorio(min, max)	Genera un entero aleatorio entre min y max.
+Sistema	esperar(ms)	Pausa el hilo actual durante ms milisegundos.
+	lanzar(mensaje)	Genera una excepción capturable con capturar.
+Base de Datos	sqlAbrir(archivo)	Abre o crea una base de datos persistente.
+	sqlEjecutar(db, sql)	Ejecuta creación, inserción o borrado SQL.
+	sqlConsultar(db, sql)	Ejecuta una consulta y devuelve lista de mapa.
+
+13. Soporte en Visual Studio Code
+Al instalar Lt+, todos los archivos con extensión .lt o .es son reconocidos automáticamente por Visual Studio Code bajo el lenguaje Lt+, ofreciendo:
+•	Coloreado de sintaxis para palabras reservadas, tipos de datos, funciones nativas, cadenas, números y comentarios.
+•	Autocierre inteligente de llaves {}, corchetes [], paréntesis () y comillas "".
+•	Identificación visual con el logotipo oficial de Lt+.
+Si deseas que guarde este manual actualizado directamente dentro de tu carpeta LtPlus-Ejecutables (reemplazando al anterior para que sea el manual definitivo que acompañe a tus ejecutables), dime y te paso el comando de una línea para actualizarlo.
+
+Cuando diseñas tu propio lenguaje desde cero, necesitas construir estas 6 piezas fundamentales:
+
+1. Léxico (El Vocabulario)
+
+Es el conjunto de símbolos y palabras válidas que existen en tu lenguaje.
+• Palabras reservadas: Los comandos propios del lenguaje (si, mientras, entero, retornar).
+• Identificadores: Los nombres que el programador inventa para sus variables o funciones (ej. edadUsuario, calcularTotal).
+• Literales: Los valores fijos escritos directamente en el código (42, 3.14, "Hola", verdadero).
+• Operadores y delimitadores: Símbolos matemáticos, lógicos y de agrupación (+, -, ==, {, }, ;).
+
+2. Sintaxis (La Gramática)
+
+Son las reglas que dictan cómo se combinan las piezas del léxico para formar instrucciones válidas, igual que la gramática en un idioma humano.
+• Define el orden correcto: por ejemplo, establecer que entero x = 5; es válido, pero 5 = x entero; es un error de sintaxis.
+• Determina la jerarquía de operaciones (que la multiplicación se resuelva antes que la suma).
+
+3. Semántica (El Significado y la Lógica)
+
+Una frase puede estar bien escrita gramaticalmente pero no tener sentido (ej. "El número 5 comió una manzana"). La semántica asegura que el código tenga lógica antes o durante su ejecución:
+• Sistema de tipos: Verifica que no intentes sumar un texto con un número ("Hola" + 5) o guardar un decimal dentro de una variable entera.
+• Ámbito (Scope): Define dónde existe cada variable (si una variable creada dentro de un si puede usarse afuera de él).
+
+4. El Motor de Ejecución (Compilador o Intérprete)
+
+Es el software real (el que programarás en Java) que lee el código escrito por el usuario y lo hace funcionar. Se divide en dos partes:
+• Frontend (Análisis): Lee el texto, lo convierte en Tokens (Lexer), verifica la gramática creando un árbol lógico (Parser/AST) y revisa la semántica.
+• Backend (Síntesis): Toma ese árbol validado y lo ejecuta directamente en memoria (Intérprete) o lo traduce a código máquina / Bytecode de Java (Compilador).
+
+5. Biblioteca Estándar (Standard Library)
+
+Un lenguaje solo con si y mientras no puede interactuar con el mundo exterior. La biblioteca estándar es el conjunto de funciones ya listas que entregas junto con tu lenguaje:
+• Entrada y salida (leer teclado, imprimir en pantalla).
+• Manejo de archivos (abrir, leer y guardar .txt).
+• Matemáticas avanzadas, fechas, manejo de texto o conexiones de red.
+
+6. Entorno de Desarrollo y Herramientas (Ecosistema)
+
+Aunque el lenguaje ya funcione sin esto, es lo que permite que otras personas puedan usarlo cómodamente:
+• Gestor de errores: Mensajes claros que indiquen en qué línea y columna se equivocó el programador.
+• CLI (Interfaz de línea de comandos): El comando en consola para correr archivos (ej. milenguaje programa.es).
+• Soporte para editores: Coloreado de sintaxis para Visual Studio Code.
+Para enfocar el diseño de tu lenguaje según tus objetivos, dime:
+• ¿Qué tipo de sistema de tipos te gustaría incluir en su semántica (estricto declarando entero/texto, o dinámico sin declarar tipos)?
+• ¿Te gustaría que diseñemos primero el Léxico y la Sintaxis redactando juntos la lista completa de palabras reservadas de tu lenguaje?
+Probar sin personalización
+
+
+1. Define las 5 categorías de Tokens de tu lenguaje
+
+Crea una lista cerrada de los elementos que tu lenguaje reconocerá. Aquí tienes una base sólida en español lista para usar:
+
+Categoría	Ejemplos en tu lenguaje	Regla de reconocimiento
+Palabras Reservadas	entero, decimal, texto, booleano, si, sino, mientras, para, funcion, retornar, verdadero, falso, imprimir	Palabras fijas que el usuario no puede usar como nombres de variables.
+Identificadores	edad, total_ventas, calcularIva2	Empiezan con letra o _, seguidos de letras, números o _ (no son palabras reservadas).
+Literales (Valores)	42, 3.14, "Hola mundo"	Números enteros, decimales con punto y texto encerrado entre comillas dobles.
+Operadores	+, -, *, /, =, ==, !=, <, >, <=, >=, y, o, no	Símbolos (o palabras) que realizan cálculos o comparaciones.
+Delimitadores	(, ), {, }, [, ], ;, ,	Símbolos que agrupan o separan instrucciones.
+
+1. Define las 5 categorías de Tokens de tu lenguajeExportar a Hojas de cálculo
+(Nota: Los espacios en blanco, saltos de línea y comentarios como // ... también los lee el léxico, pero los descarta para no ensuciar el análisis siguiente).
+
+2. Estructura del Lexer en Java
+
+En Java, el trabajo del Analizador Léxico consiste en recorrer el archivo de texto carácter por carácter usando un índice (posicion), agruparlos y devolver una lista de objetos Token.
+Un objeto Token básico en Java solo necesita guardar tres datos:
+• Tipo: PALABRA_RESERVADA, IDENTIFICADOR, NUMERO, CADENA, OPERADOR, DELIMITADOR.
+• Lexema (Valor): El texto exacto leído (ej. "mientras" o "150").
+• Línea: El número de línea (clave para mostrar errores claros más adelante).
+
+3. Reglas clave que debes decidir ahora para tu léxico
+
+Antes de escribir el código del Lexer, define estos detalles:
+1. ¿Sensible a mayúsculas (Case-sensitive)? Lo más estándar y limpio es que si sea una palabra reservada, mientras que Si o SI sean identificadores distintos.
+2. ¿Caracteres especiales en nombres? Decide si permitirás la ñ y vocales con tilde en los nombres de variables (ej. año o número), o si restringirás los identificadores al alfabeto inglés (a-z, A-Z, _) para evitar problemas de codificación UTF-8 en distintas consolas.
+3. Errores léxicos: Define qué pasa si el usuario escribe un símbolo ilegal en tu lenguaje (ej. @ o $) o deja una comilla sin cerrar ("Hola). El Lexer debe detenerse y avisar: "Error léxico en la línea X: carácter inesperado".
+
+Código completo:
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+public class LexerDemo {
+
+    // 1. Categorías de Tokens de tu lenguaje
+    enum TipoToken {
+        // Palabras reservadas
+        ENTERO, DECIMAL, TEXTO, BOOLEANO,
+        SI, SINO, MIENTRAS, PARA, FUNCION, RETORNAR,
+        VERDADERO, FALSO, IMPRIMIR, Y, O, NO,
+
+        // Identificadores y Literales
+        IDENTIFICADOR, NUMERO, CADENA,
+
+        // Operadores
+        SUMA, RESTA, MULTIPLICACION, DIVISION,
+        ASIGNACION, IGUAL_QUE, DIFERENTE_QUE,
+        MENOR, MENOR_IGUAL, MAYOR, MAYOR_IGUAL,
+
+        // Delimitadores y Fin de archivo
+        PAREN_IZQ, PAREN_DER, LLAVE_IZQ, LLAVE_DER,
+        PUNTO_COMA, COMA, FIN_ARCHIVO
+    }
+
+    // 2. Estructura de cada Token
+    static class Token {
+        final TipoToken tipo;
+        final String lexema;
+        final int linea;
+
+        Token(TipoToken tipo, String lexema, int linea) {
+            this.tipo = tipo;
+            this.lexema = lexema;
+            this.linea = linea;
+        }
+
+        @Override
+        public String toString() {
+            return String.format("[Línea %d] %-16s -> '%s'", linea, tipo, lexema);
+        }
+    }
+
+    // 3. El Analizador Léxico (Scanner)
+    static class Lexer {
+        private final String codigo;
+        private final List<Token> tokens = new ArrayList<>();
+        private int inicio = 0;
+        private int actual = 0;
+        private int linea = 1;
+
+        private static final Map<String, TipoToken> palabrasReservadas = new HashMap<>();
+
+        static {
+            palabrasReservadas.put("entero", TipoToken.ENTERO);
+            palabrasReservadas.put("decimal", TipoToken.DECIMAL);
+            palabrasReservadas.put("texto", TipoToken.TEXTO);
+            palabrasReservadas.put("booleano", TipoToken.BOOLEANO);
+            palabrasReservadas.put("si", TipoToken.SI);
+            palabrasReservadas.put("sino", TipoToken.SINO);
+            palabrasReservadas.put("mientras", TipoToken.MIENTRAS);
+            palabrasReservadas.put("para", TipoToken.PARA);
+            palabrasReservadas.put("funcion", TipoToken.FUNCION);
+            palabrasReservadas.put("retornar", TipoToken.RETORNAR);
+            palabrasReservadas.put("verdadero", TipoToken.VERDADERO);
+            palabrasReservadas.put("falso", TipoToken.FALSO);
+            palabrasReservadas.put("imprimir", TipoToken.IMPRIMIR);
+            palabrasReservadas.put("y", TipoToken.Y);
+            palabrasReservadas.put("o", TipoToken.O);
+            palabrasReservadas.put("no", TipoToken.NO);
+        }
+
+        Lexer(String codigo) {
+            this.codigo = codigo;
+        }
+
+        List<Token> escanearTokens() {
+            while (!esFin()) {
+                inicio = actual;
+                escanearToken();
+            }
+            tokens.add(new Token(TipoToken.FIN_ARCHIVO, "", linea));
+            return tokens;
+        }
+
+        private void escanearToken() {
+            char c = avanzar();
+            switch (c) {
+                // Delimitadores de un carácter
+                case '(': agregarToken(TipoToken.PAREN_IZQ); break;
+                case ')': agregarToken(TipoToken.PAREN_DER); break;
+                case '{': agregarToken(TipoToken.LLAVE_IZQ); break;
+                case '}': agregarToken(TipoToken.LLAVE_DER); break;
+                case ';': agregarToken(TipoToken.PUNTO_COMA); break;
+                case ',': agregarToken(TipoToken.COMA); break;
+
+                // Operadores matemáticos simples
+                case '+': agregarToken(TipoToken.SUMA); break;
+                case '-': agregarToken(TipoToken.RESTA); break;
+                case '*': agregarToken(TipoToken.MULTIPLICACION); break;
+
+                // División o comentario de línea (//)
+                case '/':
+                    if (coincide('/')) {
+                        while (mirar() != '\n' && !esFin()) avanzar();
+                    } else {
+                        agregarToken(TipoToken.DIVISION);
+                    }
+                    break;
+
+                // Operadores de uno o dos caracteres
+                case '=':
+                    agregarToken(coincide('=') ? TipoToken.IGUAL_QUE : TipoToken.ASIGNACION);
+                    break;
+                case '!':
+                    if (coincide('=')) {
+                        agregarToken(TipoToken.DIFERENTE_QUE);
+                    } else {
+                        error("Se esperaba '=' después de '!' (usa 'no' para negación lógica).");
+                    }
+                    break;
+                case '<':
+                    agregarToken(coincide('=') ? TipoToken.MENOR_IGUAL : TipoToken.MENOR);
+                    break;
+                case '>':
+                    agregarToken(coincide('=') ? TipoToken.MAYOR_IGUAL : TipoToken.MAYOR);
+                    break;
+
+                // Espacios en blanco y saltos de línea
+                case ' ':
+                case '\r':
+                case '\t':
+                    break;
+                case '\n':
+                    linea++;
+                    break;
+
+                // Cadenas de texto
+                case '"':
+                    escanearCadena();
+                    break;
+
+                default:
+                    if (esDigito(c)) {
+                        escanearNumero();
+                    } else if (esLetra(c)) {
+                        escanearIdentificador();
+                    } else {
+                        error("Carácter inesperado: '" + c + "'");
+                    }
+                    break;
+            }
+        }
+
+        private void escanearCadena() {
+            while (mirar() != '"' && !esFin()) {
+                if (mirar() == '\n') linea++;
+                avanzar();
+            }
+            if (esFin()) {
+                error("Cadena de texto sin cerrar.");
+                return;
+            }
+            avanzar(); // Consume la comilla de cierre "
+            String valor = codigo.substring(inicio + 1, actual - 1);
+            agregarToken(TipoToken.CADENA, valor);
+        }
+
+        private void escanearNumero() {
+            while (esDigito(mirar())) avanzar();
+
+            // Soporte para números decimales (ej. 3.14)
+            if (mirar() == '.' && esDigito(mirarSiguiente())) {
+                avanzar(); // Consume el punto '.'
+                while (esDigito(mirar())) avanzar();
+            }
+            agregarToken(TipoToken.NUMERO);
+        }
+
+        private void escanearIdentificador() {
+            while (esAlfanumerico(mirar())) avanzar();
+
+            String texto = codigo.substring(inicio, actual);
+            TipoToken tipo = palabrasReservadas.getOrDefault(texto, TipoToken.IDENTIFICADOR);
+            agregarToken(tipo);
+        }
+
+        // Métodos auxiliares de lectura
+        private boolean esFin() { return actual >= codigo.length(); }
+        private char avanzar() { return codigo.charAt(actual++); }
+        private char mirar() { return esFin() ? '\0' : codigo.charAt(actual); }
+        private char mirarSiguiente() { return (actual + 1 >= codigo.length()) ? '\0' : codigo.charAt(actual + 1); }
+
+        private boolean coincide(char esperado) {
+            if (esFin() || codigo.charAt(actual) != esperado) return false;
+            actual++;
+            return true;
+        }
+
+        private boolean esDigito(char c) { return c >= '0' && c <= '9'; }
+        private boolean esLetra(char c) { return Character.isLetter(c) || c == '_'; }
+        private boolean esAlfanumerico(char c) { return esLetra(c) || esDigito(c); }
+
+        private void agregarToken(TipoToken tipo) {
+            agregarToken(tipo, codigo.substring(inicio, actual));
+        }
+
+        private void agregarToken(TipoToken tipo, String lexema) {
+            tokens.add(new Token(tipo, lexema, linea));
+        }
+
+        private void error(String mensaje) {
+            System.err.println("Error Léxico en línea " + linea + ": " + mensaje);
+        }
+    }
+
+    // 4. Prueba del Lexer con código en español
+    public static void main(String[] args) {
+        String programaPrueba = """
+            // Programa de ejemplo en tu lenguaje
+            entero año = 2026;
+            decimal precio = 150.50;
+            texto saludo = "¡Hola mundo!";
+
+            si (año >= 2025 y no falso) {
+                imprimir(saludo);
+            }
+            """;
+
+        Lexer lexer = new Lexer(programaPrueba);
+        List<Token> resultado = lexer.escanearTokens();
+
+        System.out.println("=== TOKENS GENERADOS ===");
+        for (Token t : resultado) {
+            System.out.println(t);
+        }
+    }
+}
+
+javac -encoding UTF-8 LexerDemo.java
+java LexerDemo
+
+
+1. Gramática Formal de tu Lenguaje (EBNF)
+
+Aquí tienes las reglas sintácticas completas que conectan tus tokens (ENTERO, SI, MIENTRAS, IMPRIMIR, etc.) sin ambigüedades:
+
+Estructura general y declaraciones
+
+programa       → declaracion* FIN_ARCHIVO ;
+
+declaracion    → declVariable
+               | declFuncion
+               | sentencia ;
+
+declVariable   → tipo IDENTIFICADOR ( "=" expresion )? ";" ;
+tipo           → "entero" | "decimal" | "texto" | "booleano" ;
+
+declFuncion    → "funcion" IDENTIFICADOR "(" parametros? ")" bloque ;
+parametros     → tipo IDENTIFICADOR ( "," tipo IDENTIFICADOR )* ;
+
+Sentencias (Instrucciones de control y acción)
+
+sentencia      → sentImprimir
+               | sentSi
+               | sentMientras
+               | sentPara
+               | sentRetornar
+               | sentAsignacion
+               | bloque ;
+
+sentImprimir   → "imprimir" "(" expresion ")" ";" ;
+sentRetornar   → "retornar" expresion? ";" ;
+sentAsignacion → IDENTIFICADOR "=" expresion ";" ;
+bloque         → "{" declaracion* "}" ;
+
+sentSi         → "si" "(" expresion ")" bloque ( "sino" bloque )? ;
+sentMientras   → "mientras" "(" expresion ")" bloque ;
+sentPara       → "para" "(" declVariable expresion ";" IDENTIFICADOR "=" expresion ")" bloque ;
+
+
+2. Jerarquía y Precedencia de Expresiones
+
+Para que el Parser sepa que 2 + 3 * 4 es 14 (y no 20), las expresiones se dividen en niveles ordenados de menor a mayor prioridad:
+
+expresion      → logicaO ;
+logicaO        → logicaY ( "o" logicaY )* ;
+logicaY        → igualdad ( "y" igualdad )* ;
+igualdad       → comparacion ( ( "==" | "!=" ) comparacion )* ;
+comparacion    → sumaResta ( ( ">" | ">=" | "<" | "<=" ) sumaResta )* ;
+sumaResta      → multDiv ( ( "+" | "-" ) multDiv )* ;
+multDiv        → unario ( ( "*" | "/" ) unario )* ;
+unario         → ( "no" | "-" ) unario | llamada ;
+llamada        → primario ( "(" argumentos? ")" )? ;
+argumentos     → expresion ( "," expresion )* ;
+
+primario       → NUMERO | CADENA | "verdadero" | "falso"
+
+               | IDENTIFICADOR | "(" expresion ")" ;
+
+
+3. Reglas clave que acabas de establecer con esta sintaxis
+
+• Bloques obligatorios con llaves { }: Al exigir bloque dentro de si, mientras y para, eliminas el famoso problema del "dangling else" (ambigüedad sobre a qué si pertenece un sino).
+• Tipos explícitos en variables y parámetros: Cada variable y parámetro de función exige declarar su tipo (entero, decimal, texto, booleano), lo que facilitará muchísimo compilar tu lenguaje a Java/JVM más adelante.
+• Llamadas a funciones como expresiones: Como llamada está dentro de expresion, puedes escribir tanto entero x = sumar(2, 3); como imprimir(sumar(2, 3));.
+
+
